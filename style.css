@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Rehan Irfan — Personal Portfolio Stylesheet
+   Stack: Pure CSS3 Custom Properties layered with Tailwind CSS CDN
+   ========================================================================== */
+
+/* ---------- Semantic Color Tokens (60-30-10 Budget) ---------- */
+:root {
+  --bg-canvas: #f4f7fa;
+  --bg-elevated: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border-hover: rgba(8, 145, 178, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #55657b;
+  --accent: #0891b2;
+  --accent-bright: #06b6d4;
+  --accent-soft: rgba(8, 145, 178, 0.09);
+  --accent-glow: rgba(8, 145, 178, 0.22);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #07090d;
+  --bg-elevated: #0d1219;
+  --glass-bg: rgba(13, 18, 25, 0.72);
+  --glass-bg-strong: rgba(10, 14, 21, 0.92);
+  --glass-border: rgba(148, 163, 184, 0.13);
+  --glass-border-hover: rgba(34, 211, 238, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb0;
+  --accent: #22d3ee;
+  --accent-bright: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --accent-glow: rgba(34, 211, 238, 0.24);
+  --grid-line: rgba(148, 163, 184, 0.04);
+  --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- Base Reset & Typography ---------- */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  line-height: 1.6;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #061016;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Subtle Obsidian Ambient Backdrop ---------- */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-radial {
+  background:
+    radial-gradient(640px circle at 78% 24%, rgba(34, 211, 238, 0.09), transparent 62%),
+    radial-gradient(520px circle at 12% 72%, rgba(8, 145, 178, 0.07), transparent 66%);
+}
+
+.dark .hero-radial {
+  background:
+    radial-gradient(680px circle at 78% 22%, rgba(34, 211, 238, 0.11), transparent 60%),
+    radial-gradient(540px circle at 10% 75%, rgba(6, 182, 212, 0.07), transparent 65%);
+}
+
+/* ---------- Glassmorphism Surfaces ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-interactive {
+  position: relative;
+}
+
+.glass-interactive:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+/* Subtle animated cyan border sheen on featured hero/game frames */
+@keyframes borderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.glow-frame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(34, 211, 238, 0.35),
+    rgba(148, 163, 184, 0.12) 38%,
+    rgba(148, 163, 184, 0.08) 65%,
+    rgba(34, 211, 238, 0.3)
+  );
+  background-size: 220% 220%;
+  animation: borderSweep 9s ease infinite;
+}
+
+.glow-frame-inner {
+  border-radius: calc(1rem - 1px);
+  background: var(--bg-elevated);
+  height: 100%;
+}
+
+.dark .glow-frame-inner {
+  background: rgba(11, 16, 23, 0.94);
+}
+
+/* ---------- Navigation Underline ---------- */
+.nav-link {
+  position: relative;
+  color: var(--text-muted);
+  transition: color 160ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.nav-link.is-active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Loading Screen ---------- */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--bg-canvas);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), visibility 380ms ease;
+}
+
+#page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-track {
+  width: 160px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.loader-bar {
+  width: 45%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: translateX(-100%);
+  animation: loaderSlide 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loaderSlide {
+  0% {
+    transform: translateX(-100%);
+    width: 35%;
+  }
+  100% {
+    transform: translateX(0%);
+    width: 100%;
+  }
+}
+
+/* ---------- Typing Cursor ---------- */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background-color: var(--accent);
+  animation: cursorBlink 0.9s step-end infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- Scroll Reveal Animations (Compositor-Only) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Skill Focus Indicator ---------- */
+.skill-meter-track {
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.skill-meter-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-visible .skill-meter-fill {
+  transform: scaleX(var(--meter, 0.85));
+}
+
+/* ---------- Live Responsive Preview Showcase (Hero Right Panel) ---------- */
+.preview-shell {
+  transition: max-width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preview-shell[data-device="desktop"] {
+  max-width: 100%;
+}
+
+.preview-shell[data-device="tablet"] {
+  max-width: 340px;
+}
+
+.preview-shell[data-device="mobile"] {
+  max-width: 215px;
+}
+
+/* ---------- Tic-Tac-Toe Board ---------- */
+.ttt-cell {
+  min-height: 84px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.25rem;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ttt-cell:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.is-x {
+  color: var(--accent);
+}
+
+.ttt-cell.is-o {
+  color: var(--text-primary);
+}
+
+.ttt-cell.is-win {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ---------- Memory Card 3D Flip ---------- */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.memory-card {
+  perspective: 900px;
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-card.is-flipped .memory-card-inner,
+.memory-card.is-matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-elevated);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.memory-card-front:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.memory-card-back {
+  transform: rotateY(180deg);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.memory-card.is-matched .memory-card-back {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #10b981;
+}
+
+/* ---------- Car Racing Canvas Container ---------- */
+#racing-canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: #080c12;
+  touch-action: none;
+}
+
+/* ---------- Modal & Assistant Drawer Transitions ---------- */
+.overlay-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.overlay-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.assistant-drawer {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.assistant-drawer.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---------- Toast Notification ---------- */
+#toast {
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+#toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ---------- Back to Top Button ---------- */
+#back-to-top {
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms ease, opacity 200ms ease, border-color 160ms ease;
+}
+
+#back-to-top.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Custom Desktop Cursor Ring ---------- */
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+  z-index: 140;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transition: width 160ms ease, height 160ms ease, opacity 180ms ease, border-color 160ms ease, background-color 160ms ease;
+  will-change: transform;
+}
+
+#cursor-ring.is-active {
+  opacity: 1;
+}
+
+#cursor-ring.is-hover {
+  width: 42px;
+  height: 42px;
+  border-color: var(--accent);
+  background-color: rgba(34, 211, 238, 0.08);
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* ---------- Reduced Motion Compliance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .glow-frame,
+  .typing-cursor,
+  .loader-bar {
+    animation: none;
+  }
+
+  .skill-meter-fill {
+    transform: scaleX(var(--meter, 0.85));
+    transition: none;
+  }
+
+  .memory-card-inner,
+  .glass-panel,
+  .assistant-drawer {
+    transition: none;
+  }
+
+  #cursor-ring {
+    display: none;
+  }
+}
