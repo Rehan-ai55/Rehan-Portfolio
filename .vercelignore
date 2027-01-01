@@ -1,8 +1,2 @@
 .aistudio/
-.env.example
 .gitignore
-dist/
-metadata.json
-node_modules/
-package.json
-portfolio/
