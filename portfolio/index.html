@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rehan Irfan — Web Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Rehan Irfan, a Web Developer in Karachi, Pakistan skilled in HTML5, CSS3, JavaScript, Responsive Web Design, and UI/UX fundamentals. Explore CV highlights, interactive mini games, and a local portfolio assistant."
+    />
+    <meta property="og:title" content="Rehan Irfan — Web Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Minimal dark obsidian and crisp cyan personal portfolio of Rehan Irfan featuring verified CV details, three playable JavaScript mini games, and a CV-powered assistant."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#07090d" />
+
+    <!-- Typography: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (HUD / Numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS (Browser Play CDN) + External Stylesheet & Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-cyan-400/30 selection:text-slate-950 dark:selection:text-cyan-100">
+    <!-- Accessible Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- =====================================================================
+         Cinematic 6-Second Black & Metallic Silver Intro (Typography & Light Only)
+         Plays on every page load (Skip or Replay anytime)
+         ===================================================================== -->
+    <div id="cinematic-intro" role="dialog" aria-modal="true" aria-label="Portfolio cinematic intro" aria-hidden="true">
+      <div class="intro-atmosphere" aria-hidden="true"></div>
+      <div class="intro-vignette" aria-hidden="true"></div>
+
+      <!-- Beat 2 & 3: Central glowing white spark transforming into horizontal light line -->
+      <div class="intro-spark" aria-hidden="true"></div>
+      <div class="intro-beam" aria-hidden="true"></div>
+
+      <!-- Beat 7: Lightweight pure-CSS floating silver dust particles -->
+      <div class="intro-particles" aria-hidden="true">
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+      </div>
+
+      <div class="intro-stage">
+        <!-- Beat 4: Letter-by-letter REHAN IRFAN -->
+        <p class="intro-name" aria-label="Rehan Irfan">
+          <span class="intro-char">R</span>
+          <span class="intro-char">E</span>
+          <span class="intro-char">H</span>
+          <span class="intro-char">A</span>
+          <span class="intro-char">N</span>
+          <span class="intro-char intro-char-space" aria-hidden="true"></span>
+          <span class="intro-char">I</span>
+          <span class="intro-char">R</span>
+          <span class="intro-char">F</span>
+          <span class="intro-char">A</span>
+          <span class="intro-char">N</span>
+        </p>
+
+        <!-- Beat 5 & 6: Massive metallic silver PORTFOLIO + chrome reflection sweep -->
+        <div class="intro-title-wrap">
+          <span class="intro-title">PORTFOLIO</span>
+          <span class="intro-title-sheen" aria-hidden="true">PORTFOLIO</span>
+          <span class="intro-title-reflection" aria-hidden="true">PORTFOLIO</span>
+        </div>
+
+        <div class="intro-rule" aria-hidden="true"></div>
+
+        <!-- Beat 8: Subtitle -->
+        <p class="intro-subtitle">Full Stack Web Dev</p>
+      </div>
+
+      <button id="skip-intro-btn" type="button" aria-label="Skip cinematic intro">
+        Skip Intro
+      </button>
+
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Brief Animated Loading Screen -->
+    <div id="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <p class="font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+        Rehan Irfan
+      </p>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Desktop Custom Cursor Ring -->
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         Sticky Top Navigation Bar (Clean 3-Zone Contract)
+         Zone 1: Wordmark | Zone 2: 5 concise links | Zone 3: 1 primary action
+         ===================================================================== -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-50 h-14 w-full border-b border-[var(--glass-border)] bg-[var(--glass-bg-strong)] backdrop-blur-md"
+    >
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <!-- Zone 1: Single-line Wordmark -->
+        <a
+          href="#home"
+          class="font-display text-lg font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0"
+        >
+          Rehan Irfan
+        </a>
+
+        <!-- Zone 2: Primary Navigation Links (Desktop) -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="#about" class="nav-link" data-nav="about">About</a>
+          <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+          <a href="#games" class="nav-link" data-nav="games">Games</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Trigger -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="assets/aistudio/Cv_e4cd584e.pdf"
+            download="Rehan-Irfan-CV.pdf"
+            class="hidden sm:inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-slate-950 transition-opacity duration-150 hover:opacity-90 whitespace-nowrap shrink-0"
+          >
+            Download CV
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] md:hidden"
+          >
+            <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        class="hidden border-b border-[var(--glass-border)] bg-[var(--glass-bg-strong)] px-4 pb-5 pt-3 backdrop-blur-lg md:hidden"
+      >
+        <div class="flex flex-col gap-1">
+          <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">About</a>
+          <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Skills</a>
+          <a href="#education" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Education</a>
+          <a href="#experience" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Experience</a>
+          <a href="#projects" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Projects</a>
+          <a href="#certifications" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Coursework</a>
+          <a href="#games" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Mini Games</a>
+          <a href="#contact" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]">Contact</a>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-[var(--glass-border)] pt-4">
+          <a
+            href="assets/aistudio/Cv_e4cd584e.pdf"
+            download="Rehan-Irfan-CV.pdf"
+            class="inline-flex flex-1 items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-slate-950"
+          >
+            Download CV
+          </a>
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle light and dark theme"
+            class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--glass-border)] px-3 text-xs font-medium text-[var(--text-primary)]"
+          >
+            <span data-theme-label>Light</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- =================================================================
+           1. Hero Section (Minimal Obsidian + Ambient Particles + No Photo)
+           ================================================================= -->
+      <section id="home" class="relative overflow-hidden border-b border-[var(--glass-border)] ambient-grid hero-radial">
+        <!-- Ambient floating particles canvas -->
+        <canvas id="particle-canvas" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+
+        <div class="relative mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-14">
+          <!-- Quiet top utility bar inside Hero (location metadata + Theme Toggle) -->
+          <div class="mb-10 flex items-center justify-between gap-4 border-b border-[var(--glass-border)] pb-4">
+            <p class="text-xs font-medium text-[var(--text-muted)]">
+              Web Developer
+              <span aria-hidden="true" class="mx-2 text-[var(--glass-border-hover)]">·</span>
+              Karachi, Pakistan
+            </p>
+            <button
+              type="button"
+              data-theme-toggle
+              aria-label="Toggle light and dark theme"
+              class="inline-flex items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0"
+            >
+              <svg class="h-3.5 w-3.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+              </svg>
+              <svg class="hidden h-3.5 w-3.5 dark:block text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+              <span data-theme-label>Light mode</span>
+            </button>
+          </div>
+
+          <!-- Hero Split: Typographic Left + Interactive Responsive Wireframe Right -->
+          <div class="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="flex flex-col justify-center lg:col-span-7">
+              <h1 class="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+                Rehan Irfan
+              </h1>
+
+              <p class="mt-4 min-h-[2rem] font-display text-xl font-medium text-[var(--accent)] sm:text-2xl">
+                <span id="typing-text">Full Stack Web Developer</span><span class="typing-cursor" aria-hidden="true"></span>
+              </p>
+
+              <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+                Motivated and detail-oriented Web Developer with a strong interest in designing and developing responsive, user-friendly websites. Focused on clean HTML, CSS, and JavaScript code with clear layouts and smooth navigation.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
+                >
+                  View Projects
+                </a>
+                <a
+                  href="assets/aistudio/Cv_e4cd584e.pdf"
+                  download="Rehan-Irfan-CV.pdf"
+                  class="glass-panel inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)] whitespace-nowrap shrink-0"
+                >
+                  Download CV
+                </a>
+                <a
+                  href="#contact"
+                  class="inline-flex min-h-[44px] items-center justify-center px-3 py-2.5 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] whitespace-nowrap shrink-0"
+                >
+                  Contact Me →
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Showcase: Interactive Responsive Viewport Sandbox (No Portrait Photo) -->
+            <div class="lg:col-span-5">
+              <div class="glow-frame h-full">
+                <div class="glow-frame-inner flex flex-col justify-between p-5 sm:p-6">
+                  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--glass-border)] pb-4">
+                    <span class="text-xs font-medium text-[var(--text-muted)]">Responsive layout preview</span>
+                    <div role="tablist" aria-label="Preview viewport size" class="inline-flex items-center gap-1 rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] p-1">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-preview-btn="desktop"
+                        class="rounded-md bg-[var(--accent)] px-2.5 py-1 text-xs font-semibold text-slate-950 transition-colors whitespace-nowrap"
+                      >
+                        Desktop
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-preview-btn="tablet"
+                        class="rounded-md px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap"
+                      >
+                        Tablet
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-preview-btn="mobile"
+                        class="rounded-md px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap"
+                      >
+                        Mobile
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Live responsive wireframe stage -->
+                  <div class="my-6 flex min-h-[210px] items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--bg-canvas)] p-4">
+                    <div id="responsive-preview-shell" data-device="desktop" class="preview-shell w-full rounded-lg border border-[var(--glass-border)] bg-[var(--bg-elevated)] p-3.5">
+                      <div class="flex items-center justify-between border-b border-[var(--glass-border)] pb-2.5">
+                        <span class="h-2 w-12 rounded-full bg-[var(--accent)]"></span>
+                        <div class="flex gap-1.5">
+                          <span class="h-1.5 w-6 rounded-full bg-slate-500/35"></span>
+                          <span class="h-1.5 w-6 rounded-full bg-slate-500/35"></span>
+                        </div>
+                      </div>
+                      <div id="preview-grid" class="mt-3 grid grid-cols-3 gap-2">
+                        <div class="col-span-2 rounded-md border border-[var(--glass-border)] bg-[var(--accent-soft)] p-2.5">
+                          <div class="h-2 w-3/4 rounded-full bg-[var(--accent)] opacity-80"></div>
+                          <div class="mt-2 h-1.5 w-full rounded-full bg-slate-500/30"></div>
+                          <div class="mt-1.5 h-1.5 w-2/3 rounded-full bg-slate-500/25"></div>
+                        </div>
+                        <div class="rounded-md border border-[var(--glass-border)] bg-slate-500/10 p-2.5">
+                          <div class="h-full min-h-[40px] w-full rounded bg-slate-500/15"></div>
+                        </div>
+                        <div class="rounded-md border border-[var(--glass-border)] bg-slate-500/10 p-2">
+                          <div class="h-1.5 w-2/3 rounded-full bg-slate-500/35"></div>
+                        </div>
+                        <div class="rounded-md border border-[var(--glass-border)] bg-slate-500/10 p-2">
+                          <div class="h-1.5 w-1/2 rounded-full bg-slate-500/35"></div>
+                        </div>
+                        <div class="rounded-md border border-[var(--glass-border)] bg-slate-500/10 p-2">
+                          <div class="h-1.5 w-3/4 rounded-full bg-[var(--accent)] opacity-60"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-4 border-t border-[var(--glass-border)] pt-4 text-xs text-[var(--text-muted)]">
+                    <span>HTML5 · CSS3 · JavaScript</span>
+                    <span id="preview-width-label" class="font-mono-tabular text-[var(--accent)]">1440px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Width 4-Column Verified CV Summary Strip -->
+          <div class="mt-14 grid grid-cols-2 gap-6 border-t border-[var(--glass-border)] pt-8 md:grid-cols-4">
+            <div>
+              <p class="font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">2026</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">SSC · Karachi Cambridge School</p>
+            </div>
+            <div>
+              <p class="font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">6</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">Core technical &amp; design skills</p>
+            </div>
+            <div>
+              <p class="font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">3</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">Languages spoken</p>
+            </div>
+            <div>
+              <p class="font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">3</p>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">Interactive browser mini games</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. About Me (Summary, Languages & Hobbies from CV)
+           ================================================================= -->
+      <section id="about" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-5">
+              <p class="text-xs font-medium text-[var(--accent)]">About Me</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                Focused on clean code and thoughtful web interfaces.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-7">
+              <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+                I am Rehan Irfan, a Web Developer based in Karachi, Pakistan. I enjoy designing and building responsive, user-friendly websites using HTML5, CSS3, and JavaScript, paying close attention to layout clarity, navigation flow, and browser compatibility.
+              </p>
+              <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+                Through academic coursework and personal front-end practice projects, I regularly test responsiveness, solve layout issues, and refine website performance to create attractive, dependable pages across desktop and mobile screens.
+              </p>
+
+              <!-- Quiet unboxed CV metadata columns for Languages & Hobbies -->
+              <div class="mt-8 grid gap-8 border-t border-[var(--glass-border)] pt-6 sm:grid-cols-3">
+                <div>
+                  <h3 class="text-xs font-semibold text-[var(--text-primary)]">Location</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">Karachi, Pakistan</p>
+                </div>
+                <div>
+                  <h3 class="text-xs font-semibold text-[var(--text-primary)]">Languages</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">
+                    English
+                    <span aria-hidden="true" class="mx-1.5 text-[var(--glass-border-hover)]">·</span>
+                    Spanish
+                    <span aria-hidden="true" class="mx-1.5 text-[var(--glass-border-hover)]">·</span>
+                    German
+                  </p>
+                </div>
+                <div>
+                  <h3 class="text-xs font-semibold text-[var(--text-primary)]">Hobbies</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">
+                    Reading books
+                    <span aria-hidden="true" class="mx-1.5 text-[var(--glass-border-hover)]">·</span>
+                    Writing
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. Skills Section (Exact 6 skills from CV, zero fake % claims)
+           ================================================================= -->
+      <section id="skills" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal max-w-2xl">
+            <p class="text-xs font-medium text-[var(--accent)]">Skills</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              Core front-end capabilities from my CV.
+            </h2>
+            <p class="mt-3 text-sm text-[var(--text-muted)]">
+              Tools and fundamentals practiced across personal projects and academic coursework.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Skill 1 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-92">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">HTML5 &amp; CSS3</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Semantic page structure, modern CSS layouts, typography hierarchy, and clean styling practices.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+
+            <!-- Skill 2 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-85">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">JavaScript</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Interactive DOM updates, event handling, client-side logic, and browser-based mini games.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+
+            <!-- Skill 3 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-90">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="14" height="12" rx="2" />
+                  <rect x="16" y="8" width="6" height="12" rx="1.5" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">Responsive Web Design</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Fluid layouts adapted smoothly for desktop, tablet, and mobile screens with clear navigation.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+
+            <!-- Skill 4 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-88">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">Website Development</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                End-to-end static website creation, functionality testing, browser checks, and performance tweaks.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+
+            <!-- Skill 5 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-78">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">Basic UI/UX Design</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Clean visual spacing, readable contrast, balanced layout grids, and intuitive user flows.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+
+            <!-- Skill 6 -->
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-84">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-lg font-semibold text-[var(--text-primary)]">Problem Solving</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                Debugging layout and coding issues step by step to keep web pages reliable and maintainable.
+              </p>
+              <div class="skill-meter-track mt-5" aria-hidden="true">
+                <div class="skill-meter-fill"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4 & 5. Experience & Education Sections
+           ================================================================= -->
+      <section id="experience" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-12 lg:grid-cols-12">
+            <!-- Experience Column -->
+            <div class="reveal lg:col-span-7">
+              <p class="text-xs font-medium text-[var(--accent)]">Experience</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+                Hands-on development practice.
+              </h2>
+
+              <article class="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--glass-border)] pb-4">
+                  <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">
+                    Web Developer — Personal &amp; Academic Projects
+                  </h3>
+                  <span class="font-mono-tabular text-xs font-medium text-[var(--accent)]">
+                    2026 – Present
+                  </span>
+                </div>
+                <ul class="mt-5 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>Designed and developed responsive websites using HTML, CSS, and JavaScript.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>Created user-friendly web pages with clean layouts and easy navigation.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>Developed small web projects to practice front-end development and problem-solving.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>Tested websites for functionality, responsiveness, and basic browser compatibility.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                    <span>Fixed layout and coding issues and improved website performance.</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Education Column -->
+            <div id="education" class="reveal scroll-mt-20 lg:col-span-5">
+              <p class="text-xs font-medium text-[var(--accent)]">Education</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
+                Academic foundation.
+              </h2>
+
+              <article class="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
+                <p class="font-mono-tabular text-xs font-medium text-[var(--accent)]">2026</p>
+                <h3 class="mt-2 font-display text-xl font-semibold text-[var(--text-primary)]">
+                  Matriculation / Secondary School Certificate (SSC)
+                </h3>
+                <p class="mt-2 text-sm text-[var(--text-secondary)]">
+                  Karachi Cambridge School · Karachi, Pakistan
+                </p>
+                <p class="mt-5 border-t border-[var(--glass-border)] pt-4 text-sm leading-relaxed text-[var(--text-muted)]">
+                  Completed secondary education alongside focused coursework in front-end web development, computer applications, and practical website design.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           6. Projects Section (Truthful CV Academic/Personal + Live Arcade)
+           ================================================================= -->
+      <section id="projects" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-medium text-[var(--accent)]">Projects</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                Personal &amp; academic web work.
+              </h2>
+              <p class="mt-3 text-sm text-[var(--text-muted)]">
+                Work areas documented directly in my CV, plus interactive games built inside this portfolio.
+              </p>
+            </div>
+
+            <!-- Interactive Filter Tabs (Functional buttons) -->
+            <div role="tablist" aria-label="Filter projects" class="inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] p-1">
+              <button type="button" role="tab" aria-selected="true" data-project-filter="all" class="filter-tab rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors whitespace-nowrap">
+                All
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-project-filter="layouts" class="filter-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap">
+                Web Layouts
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-project-filter="interactive" class="filter-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap">
+                Interactive
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="mt-10 grid gap-5 md:grid-cols-2">
+            <!-- Project cards rendered cleanly from verified CV data via script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. Coursework & Certifications (Strictly CV Coursework items)
+           ================================================================= -->
+      <section id="certifications" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal max-w-2xl">
+            <p class="text-xs font-medium text-[var(--accent)]">Certifications &amp; Coursework</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              Coursework &amp; training listed in my CV.
+            </h2>
+            <p class="mt-3 text-sm text-[var(--text-muted)]">
+              Displayed accurately as recorded under Education on my uploaded CV, without invented issuing bodies or credential numbers.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-5 sm:grid-cols-2">
+            <article class="reveal glass-panel rounded-2xl p-6">
+              <p class="text-xs font-medium text-[var(--accent)]">01 · Core Training</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+                Web Development Course — HTML, CSS &amp; JavaScript
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Foundational coursework covering markup semantics, responsive styling, and client-side JavaScript scripting.
+              </p>
+            </article>
+
+            <article class="reveal glass-panel rounded-2xl p-6">
+              <p class="text-xs font-medium text-[var(--accent)]">02 · Foundations</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+                Basic Computer Applications and Internet Skills
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Essential digital literacy, productivity workflows, and web fundamentals supporting everyday development tasks.
+              </p>
+            </article>
+
+            <article class="reveal glass-panel rounded-2xl p-6">
+              <p class="text-xs font-medium text-[var(--accent)]">03 · Front-End</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+                Introduction to Front-End Web Development
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Structured introduction to layout architecture, user-friendly interfaces, and browser compatibility checks.
+              </p>
+            </article>
+
+            <article class="reveal glass-panel rounded-2xl p-6">
+              <p class="text-xs font-medium text-[var(--accent)]">04 · Applied Practice</p>
+              <h3 class="mt-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+                Practical Website Design and Development Projects
+              </h3>
+              <p class="mt-2 text-sm text-[var(--text-muted)]">
+                Hands-on project work applying clean layouts, smooth navigation, responsiveness testing, and debugging.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           8. Interactive Mini Games Arcade (3 Fully Playable JS Games)
+           ================================================================= -->
+      <section id="games" class="scroll-mt-16 border-b border-[var(--glass-border)] py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-medium text-[var(--accent)]">Mini Games</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                Three browser games built with Vanilla JavaScript.
+              </h2>
+              <p class="mt-3 text-sm text-[var(--text-muted)]">
+                Fully playable offline with local score saving and optional synthesized sound feedback.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Game Selector Segmented Control -->
+              <div role="tablist" aria-label="Choose a mini game" class="inline-flex items-center gap-1 rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] p-1">
+                <button type="button" role="tab" aria-selected="true" data-game-tab="tictactoe" class="game-tab rounded-md bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-slate-950 transition-colors whitespace-nowrap">
+                  Tic-Tac-Toe
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-game-tab="racing" class="game-tab rounded-md px-3.5 py-2 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap">
+                  Car Racing
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-game-tab="memory" class="game-tab rounded-md px-3.5 py-2 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] whitespace-nowrap">
+                  Memory Match
+                </button>
+              </div>
+
+              <!-- Optional Sound Toggle -->
+              <button
+                id="sound-toggle-btn"
+                type="button"
+                aria-pressed="true"
+                aria-label="Toggle game sound effects"
+                class="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] whitespace-nowrap"
+              >
+                <svg id="sound-icon-on" class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+                </svg>
+                <svg id="sound-icon-off" class="hidden h-4 w-4 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+                  <path d="m22 9-6 6M16 9l6 6" />
+                </svg>
+                <span id="sound-toggle-label">Sound On</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Arcade Arena -->
+          <div class="reveal glow-frame mt-10">
+            <div class="glow-frame-inner p-5 sm:p-8">
+              <!-- GAME 1: Tic-Tac-Toe -->
+              <div id="panel-tictactoe" data-game-panel="tictactoe" class="grid items-center gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                  <h3 class="font-display text-2xl font-semibold text-[var(--text-primary)]">Tic-Tac-Toe</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">
+                    Play as <strong class="text-[var(--accent)]">X</strong> against the computer <strong class="text-[var(--text-primary)]">O</strong>. Switch between Normal and Smart (unbeatable) difficulty anytime.
+                  </p>
+
+                  <!-- HUD Scoreboard -->
+                  <div class="mt-6 grid grid-cols-3 gap-3 border-y border-[var(--glass-border)] py-4 text-center">
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">You (X)</p>
+                      <p id="ttt-score-x" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--accent)]">0</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Draws</p>
+                      <p id="ttt-score-draw" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-secondary)]">0</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Bot (O)</p>
+                      <p id="ttt-score-o" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">0</p>
+                    </div>
+                  </div>
+
+                  <p id="ttt-status" class="mt-5 text-sm font-medium text-[var(--text-primary)]" aria-live="polite">
+                    Your turn — place X on any square.
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <button
+                      id="ttt-restart"
+                      type="button"
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90 whitespace-nowrap"
+                    >
+                      New Round
+                    </button>
+                    <button
+                      id="ttt-reset-scores"
+                      type="button"
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] whitespace-nowrap"
+                    >
+                      Reset Scores
+                    </button>
+                    <select
+                      id="ttt-difficulty"
+                      aria-label="Bot difficulty"
+                      class="min-h-[42px] rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-primary)]"
+                    >
+                      <option value="smart">Smart Bot</option>
+                      <option value="normal">Normal Bot</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex justify-center lg:col-span-7">
+                  <div id="ttt-board" class="grid w-full max-w-[330px] grid-cols-3 gap-3" role="grid" aria-label="Tic-Tac-Toe board">
+                    <!-- 9 buttons populated by script.js -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- GAME 2: 2D Car Racing -->
+              <div id="panel-racing" data-game-panel="racing" class="hidden items-center gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                  <h3 class="font-display text-2xl font-semibold text-[var(--text-primary)]">2D Car Racing</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">
+                    Dodge oncoming traffic across three lanes as speed increases. Use <strong class="text-[var(--text-primary)]">← / →</strong> or <strong class="text-[var(--text-primary)]">A / D</strong> on desktop, or tap the controls below on mobile.
+                  </p>
+
+                  <!-- HUD Meters -->
+                  <div class="mt-6 grid grid-cols-3 gap-3 border-y border-[var(--glass-border)] py-4 text-center">
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Score</p>
+                      <p id="race-score" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--accent)]">0</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Best</p>
+                      <p id="race-best" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">0</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Speed</p>
+                      <p id="race-speed" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-secondary)]">1x</p>
+                    </div>
+                  </div>
+
+                  <p id="race-status" class="mt-5 text-sm font-medium text-[var(--text-primary)]" aria-live="polite">
+                    Press Start to hit the road.
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <button
+                      id="race-start"
+                      type="button"
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90 whitespace-nowrap"
+                    >
+                      Start
+                    </button>
+                    <button
+                      id="race-pause"
+                      type="button"
+                      disabled
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap"
+                    >
+                      Pause
+                    </button>
+                    <button
+                      id="race-restart"
+                      type="button"
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] whitespace-nowrap"
+                    >
+                      Restart
+                    </button>
+                  </div>
+
+                  <!-- Touch / Click Lane Controls -->
+                  <div class="mt-5 grid grid-cols-2 gap-3 sm:max-w-[260px]">
+                    <button
+                      id="race-left"
+                      type="button"
+                      aria-label="Steer left"
+                      class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] text-sm font-medium text-[var(--text-primary)] active:border-[var(--accent)] active:bg-[var(--accent-soft)]"
+                    >
+                      ← Left
+                    </button>
+                    <button
+                      id="race-right"
+                      type="button"
+                      aria-label="Steer right"
+                      class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] text-sm font-medium text-[var(--text-primary)] active:border-[var(--accent)] active:bg-[var(--accent-soft)]"
+                    >
+                      Right →
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center lg:col-span-7">
+                  <div class="relative w-full max-w-[330px]">
+                    <canvas id="racing-canvas" width="330" height="440" aria-label="2D Car Racing Game Canvas"></canvas>
+                    <div
+                      id="race-overlay"
+                      class="absolute inset-0 flex flex-col items-center justify-center rounded-[14px] bg-slate-950/70 px-6 text-center backdrop-blur-[2px]"
+                    >
+                      <p id="race-overlay-title" class="font-display text-2xl font-semibold text-white">Ready to Race</p>
+                      <p id="race-overlay-subtitle" class="mt-2 text-xs text-slate-300">Avoid obstacle cars to climb your score</p>
+                      <button
+                        id="race-overlay-btn"
+                        type="button"
+                        class="mt-5 inline-flex min-h-[42px] items-center justify-center rounded-lg bg-cyan-400 px-5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                      >
+                        Start Game
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GAME 3: Memory Card Matching -->
+              <div id="panel-memory" data-game-panel="memory" class="hidden items-center gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                  <h3 class="font-display text-2xl font-semibold text-[var(--text-primary)]">Memory Card Match</h3>
+                  <p class="mt-2 text-sm text-[var(--text-muted)]">
+                    Flip cards two at a time to uncover all 8 matching symbol pairs in the fewest moves and shortest time.
+                  </p>
+
+                  <!-- HUD Meters -->
+                  <div class="mt-6 grid grid-cols-3 gap-3 border-y border-[var(--glass-border)] py-4 text-center">
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Time</p>
+                      <p id="mem-time" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--accent)]">00:00</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Moves</p>
+                      <p id="mem-moves" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-primary)]">0</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-[var(--text-muted)]">Pairs</p>
+                      <p id="mem-pairs" class="mt-1 font-mono-tabular text-2xl font-semibold text-[var(--text-secondary)]">0/8</p>
+                    </div>
+                  </div>
+
+                  <p id="mem-best" class="mt-4 text-xs text-[var(--text-muted)]">
+                    Best record: No completed game yet
+                  </p>
+
+                  <p id="mem-status" class="mt-3 text-sm font-medium text-[var(--text-primary)]" aria-live="polite">
+                    Click any card to start the timer.
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <button
+                      id="mem-restart"
+                      type="button"
+                      class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90 whitespace-nowrap"
+                    >
+                      Shuffle &amp; Restart
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex justify-center lg:col-span-7">
+                  <div id="memory-board" class="memory-grid w-full max-w-[380px]" aria-label="Memory card matching board">
+                    <!-- 16 flip cards populated by script.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           9. Contact Section (Verified CV channels + Mailto Draft Composer)
+           ================================================================= -->
+      <section id="contact" class="scroll-mt-16 py-20 lg:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-12 lg:grid-cols-12">
+            <div class="reveal lg:col-span-5">
+              <p class="text-xs font-medium text-[var(--accent)]">Contact</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                Let's build clean, responsive web experiences.
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Available for front-end web development learning opportunities, academic collaborations, and freelance static websites. Reach me directly using the verified details below.
+              </p>
+
+              <!-- Direct CV Contact Links (Zero fake social media URLs!) -->
+              <div class="mt-8 space-y-4 border-t border-[var(--glass-border)] pt-6 text-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p class="text-xs text-[var(--text-muted)]">Email</p>
+                    <a href="mailto:Rehanirfan029@gmail.com" class="mt-0.5 block font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]">
+                      Rehanirfan029@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    class="rounded-lg border border-[var(--glass-border)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="border-t border-[var(--glass-border)] pt-4">
+                  <p class="text-xs text-[var(--text-muted)]">Phone</p>
+                  <a href="tel:03020326141" class="mt-0.5 block font-mono-tabular font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]">
+                    03020326141
+                  </a>
+                </div>
+
+                <div class="border-t border-[var(--glass-border)] pt-4">
+                  <p class="text-xs text-[var(--text-muted)]">Location</p>
+                  <p class="mt-0.5 font-medium text-[var(--text-primary)]">Pakistan, Karachi</p>
+                </div>
+
+                <!-- Optional social links hook: add your verified GitHub/LinkedIn URLs here when available -->
+                <div class="flex flex-wrap items-center gap-3 border-t border-[var(--glass-border)] pt-5">
+                  <a
+                    href="mailto:Rehanirfan029@gmail.com"
+                    class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[var(--accent)] px-5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                  >
+                    Email Me
+                  </a>
+                  <a
+                    href="assets/aistudio/Cv_e4cd584e.pdf"
+                    download="Rehan-Irfan-CV.pdf"
+                    class="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-[var(--glass-border)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)]"
+                  >
+                    Download CV
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Email Draft Composer (No fake backend) -->
+            <div class="reveal lg:col-span-7">
+              <form id="contact-form" novalidate class="glass-panel rounded-2xl p-6 sm:p-8">
+                <h3 class="font-display text-xl font-semibold text-[var(--text-primary)]">Send a message</h3>
+                <p class="mt-1 text-xs text-[var(--text-muted)]">
+                  Submitting prepares a pre-filled email draft directly in your mail app — no data is stored on a server.
+                </p>
+
+                <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-medium text-[var(--text-secondary)]">Your name</label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Enter your name"
+                      class="mt-1.5 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-medium text-[var(--text-secondary)]">Your email</label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      class="mt-1.5 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <label for="contact-subject" class="block text-xs font-medium text-[var(--text-secondary)]">Subject</label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    placeholder="Website inquiry or collaboration"
+                    class="mt-1.5 w-full rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+
+                <div class="mt-5">
+                  <label for="contact-message" class="block text-xs font-medium text-[var(--text-secondary)]">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Write your message here..."
+                    class="mt-1.5 w-full resize-y rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <p id="contact-feedback" class="mt-3 min-h-[1.25rem] text-xs font-medium text-[var(--accent)]" aria-live="polite"></p>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="submit"
+                    class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                  >
+                    Open Email Draft
+                  </button>
+                  <button
+                    type="button"
+                    id="copy-draft-btn"
+                    class="text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    Copy message instead
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Quiet copyright, navigation & real theme action) -->
+    <footer class="border-t border-[var(--glass-border)] py-10">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div>
+          <p class="font-display text-base font-semibold text-[var(--text-primary)]">Rehan Irfan</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">
+            Web Developer · Karachi, Pakistan · © <span id="footer-year">2026</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--text-muted)]">
+          <a href="#about" class="transition-colors hover:text-[var(--text-primary)]">About</a>
+          <a href="#projects" class="transition-colors hover:text-[var(--text-primary)]">Projects</a>
+          <a href="#games" class="transition-colors hover:text-[var(--text-primary)]">Games</a>
+          <a href="mailto:Rehanirfan029@gmail.com" class="transition-colors hover:text-[var(--accent)]">Email</a>
+          <button type="button" data-replay-intro class="transition-colors hover:text-[var(--accent)]">
+            Replay Intro
+          </button>
+          <button type="button" data-theme-toggle class="transition-colors hover:text-[var(--accent)]">
+            <span data-theme-label>Light mode</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         Project Detail Modal
+         ===================================================================== -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-project-title"
+      class="overlay-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+    >
+      <div class="glass-panel-strong relative w-full max-w-lg rounded-2xl p-6 sm:p-8">
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close project details"
+          class="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--glass-border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <p id="modal-project-meta" class="text-xs font-medium text-[var(--accent)]"></p>
+        <h3 id="modal-project-title" class="mt-2 pr-8 font-display text-2xl font-semibold text-[var(--text-primary)]"></h3>
+        <p id="modal-project-desc" class="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]"></p>
+
+        <div class="mt-6 border-t border-[var(--glass-border)] pt-4">
+          <p class="text-xs font-semibold text-[var(--text-primary)]">Highlights</p>
+          <ul id="modal-project-highlights" class="mt-3 space-y-2 text-sm text-[var(--text-muted)]"></ul>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--glass-border)] pt-5">
+          <p id="modal-project-stack" class="text-xs text-[var(--text-muted)]"></p>
+          <a id="modal-project-cta" href="#contact" class="inline-flex items-center rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-slate-950">
+            Ask about this
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         Floating Controls: Back to Top + Local AI Portfolio Assistant
+         ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      <button
+        id="back-to-top"
+        type="button"
+        aria-label="Back to top"
+        class="glass-panel-strong inline-flex h-10 w-10 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </button>
+
+      <button
+        id="assistant-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="assistant-drawer"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-opacity hover:opacity-95 whitespace-nowrap"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span>Ask Assistant</span>
+      </button>
+    </div>
+
+    <!-- Floating AI Portfolio Assistant Drawer (Local JS, CV-grounded) -->
+    <aside
+      id="assistant-drawer"
+      role="dialog"
+      aria-label="Portfolio Assistant"
+      class="assistant-drawer glass-panel-strong fixed bottom-20 right-5 z-50 flex h-[430px] max-h-[calc(100vh-7rem)] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl"
+    >
+      <div class="flex items-center justify-between border-b border-[var(--glass-border)] px-4 py-3">
+        <div>
+          <p class="font-display text-sm font-semibold text-[var(--text-primary)]">Portfolio Assistant</p>
+          <p class="text-[11px] text-[var(--text-muted)]">Answers directly from Rehan's CV</p>
+        </div>
+        <button
+          id="assistant-close"
+          type="button"
+          aria-label="Close assistant"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--glass-border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="assistant-messages" class="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-xs leading-relaxed">
+        <!-- Initial welcome inserted by script.js -->
+      </div>
+
+      <!-- Quick Prompt Buttons -->
+      <div class="flex gap-1.5 overflow-x-auto border-t border-[var(--glass-border)] px-3 py-2">
+        <button type="button" data-quick-ask="What are Rehan's skills?" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Skills</button>
+        <button type="button" data-quick-ask="Tell me about his education" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Education</button>
+        <button type="button" data-quick-ask="What is his experience?" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Experience</button>
+        <button type="button" data-quick-ask="What projects has he worked on?" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Projects</button>
+        <button type="button" data-quick-ask="Which languages does he speak?" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Languages</button>
+        <button type="button" data-quick-ask="How can I contact Rehan?" class="shrink-0 rounded-md border border-[var(--glass-border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]">Contact</button>
+      </div>
+
+      <!-- Input Form -->
+      <form id="assistant-form" class="flex items-center gap-2 border-t border-[var(--glass-border)] p-3">
+        <label for="assistant-input" class="sr-only">Ask a question about Rehan Irfan</label>
+        <input
+          id="assistant-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about skills, education, contact..."
+          class="min-w-0 flex-1 rounded-lg border border-[var(--glass-border)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Send message"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-slate-950 transition-opacity hover:opacity-90"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Toast Feedback -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="glass-panel-strong fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg px-4 py-2.5 text-xs font-medium text-[var(--text-primary)]"
+    ></div>
+
+  </body>
+</html>

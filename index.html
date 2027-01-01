@@ -17,22 +17,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#07090d" />
 
-    <!-- Prevent theme flash before paint -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("portfolio_theme");
-          if (saved === "light") {
-            document.documentElement.classList.remove("dark");
-          } else {
-            document.documentElement.classList.add("dark");
-          }
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
-      })();
-    </script>
-
     <!-- Typography: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (HUD / Numerals) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,19 +25,84 @@
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS (Browser Play CDN — no build step required) -->
+    <!-- Tailwind CSS (Browser Play CDN) + External Stylesheet & Script -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-      };
-    </script>
-
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
   </head>
   <body class="min-h-screen antialiased selection:bg-cyan-400/30 selection:text-slate-950 dark:selection:text-cyan-100">
     <!-- Accessible Skip Navigation Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- =====================================================================
+         Cinematic 6-Second Black & Metallic Silver Intro (Typography & Light Only)
+         Plays on every page load (Skip or Replay anytime)
+         ===================================================================== -->
+    <div id="cinematic-intro" role="dialog" aria-modal="true" aria-label="Portfolio cinematic intro" aria-hidden="true">
+      <div class="intro-atmosphere" aria-hidden="true"></div>
+      <div class="intro-vignette" aria-hidden="true"></div>
+
+      <!-- Beat 2 & 3: Central glowing white spark transforming into horizontal light line -->
+      <div class="intro-spark" aria-hidden="true"></div>
+      <div class="intro-beam" aria-hidden="true"></div>
+
+      <!-- Beat 7: Lightweight pure-CSS floating silver dust particles -->
+      <div class="intro-particles" aria-hidden="true">
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+        <span class="intro-dust"></span>
+      </div>
+
+      <div class="intro-stage">
+        <!-- Beat 4: Letter-by-letter REHAN IRFAN -->
+        <p class="intro-name" aria-label="Rehan Irfan">
+          <span class="intro-char">R</span>
+          <span class="intro-char">E</span>
+          <span class="intro-char">H</span>
+          <span class="intro-char">A</span>
+          <span class="intro-char">N</span>
+          <span class="intro-char intro-char-space" aria-hidden="true"></span>
+          <span class="intro-char">I</span>
+          <span class="intro-char">R</span>
+          <span class="intro-char">F</span>
+          <span class="intro-char">A</span>
+          <span class="intro-char">N</span>
+        </p>
+
+        <!-- Beat 5 & 6: Massive metallic silver PORTFOLIO + chrome reflection sweep -->
+        <div class="intro-title-wrap">
+          <span class="intro-title">PORTFOLIO</span>
+          <span class="intro-title-sheen" aria-hidden="true">PORTFOLIO</span>
+          <span class="intro-title-reflection" aria-hidden="true">PORTFOLIO</span>
+        </div>
+
+        <div class="intro-rule" aria-hidden="true"></div>
+
+        <!-- Beat 8: Subtitle -->
+        <p class="intro-subtitle">Full Stack Web Dev</p>
+      </div>
+
+      <button id="skip-intro-btn" type="button" aria-label="Skip cinematic intro">
+        Skip Intro
+      </button>
+
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-fill"></div>
+      </div>
+    </div>
 
     <!-- Brief Animated Loading Screen -->
     <div id="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
@@ -207,7 +256,7 @@
 
               <div class="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://alpine-ascents-nu.vercel.app/ " target="_blank"
+                  href="#projects"
                   class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
                 >
                   View Projects
@@ -396,7 +445,7 @@
 
           <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <!-- Skill 1 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.92;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-92">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
@@ -412,7 +461,7 @@
             </article>
 
             <!-- Skill 2 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.85;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-85">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
@@ -428,7 +477,7 @@
             </article>
 
             <!-- Skill 3 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.9;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-90">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="14" height="12" rx="2" />
@@ -445,7 +494,7 @@
             </article>
 
             <!-- Skill 4 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.88;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-88">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
@@ -462,7 +511,7 @@
             </article>
 
             <!-- Skill 5 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.78;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-78">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -481,7 +530,7 @@
             </article>
 
             <!-- Skill 6 -->
-            <article class="reveal glass-panel glass-interactive rounded-2xl p-6" style="--meter: 0.84;">
+            <article class="reveal glass-panel glass-interactive rounded-2xl p-6 meter-84">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--glass-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" />
@@ -776,7 +825,7 @@
 
                 <div class="flex justify-center lg:col-span-7">
                   <div id="ttt-board" class="grid w-full max-w-[330px] grid-cols-3 gap-3" role="grid" aria-label="Tic-Tac-Toe board">
-                    <!-- 9 buttons populated by games.js -->
+                    <!-- 9 buttons populated by script.js -->
                   </div>
                 </div>
               </div>
@@ -921,7 +970,7 @@
 
                 <div class="flex justify-center lg:col-span-7">
                   <div id="memory-board" class="memory-grid w-full max-w-[380px]" aria-label="Memory card matching board">
-                    <!-- 16 flip cards populated by games.js -->
+                    <!-- 16 flip cards populated by script.js -->
                   </div>
                 </div>
               </div>
@@ -1090,6 +1139,9 @@
           <a href="#projects" class="transition-colors hover:text-[var(--text-primary)]">Projects</a>
           <a href="#games" class="transition-colors hover:text-[var(--text-primary)]">Games</a>
           <a href="mailto:Rehanirfan029@gmail.com" class="transition-colors hover:text-[var(--accent)]">Email</a>
+          <button type="button" data-replay-intro class="transition-colors hover:text-[var(--accent)]">
+            Replay Intro
+          </button>
           <button type="button" data-theme-toggle class="transition-colors hover:text-[var(--accent)]">
             <span data-theme-label>Light mode</span>
           </button>
@@ -1236,8 +1288,5 @@
       class="glass-panel-strong fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg px-4 py-2.5 text-xs font-medium text-[var(--text-primary)]"
     ></div>
 
-    <!-- Pure Vanilla JavaScript (works directly by opening index.html) -->
-    <script src="script.js" defer></script>
-    <script src="games.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,1199 @@
+/* ==========================================================================
+   Rehan Irfan — Personal Portfolio Stylesheet
+   Stack: Pure CSS3 Custom Properties layered with Tailwind CSS CDN
+   ========================================================================== */
+
+/* ---------- Semantic Color Tokens (60-30-10 Budget) ---------- */
+:root {
+  --bg-canvas: #f4f7fa;
+  --bg-elevated: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border-hover: rgba(8, 145, 178, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #55657b;
+  --accent: #0891b2;
+  --accent-bright: #06b6d4;
+  --accent-soft: rgba(8, 145, 178, 0.09);
+  --accent-glow: rgba(8, 145, 178, 0.22);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #07090d;
+  --bg-elevated: #0d1219;
+  --glass-bg: rgba(13, 18, 25, 0.72);
+  --glass-bg-strong: rgba(10, 14, 21, 0.92);
+  --glass-border: rgba(148, 163, 184, 0.13);
+  --glass-border-hover: rgba(34, 211, 238, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb0;
+  --accent: #22d3ee;
+  --accent-bright: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --accent-glow: rgba(34, 211, 238, 0.24);
+  --grid-line: rgba(148, 163, 184, 0.04);
+  --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- Base Reset & Typography ---------- */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  line-height: 1.6;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #061016;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Subtle Obsidian Ambient Backdrop ---------- */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-radial {
+  background:
+    radial-gradient(640px circle at 78% 24%, rgba(34, 211, 238, 0.09), transparent 62%),
+    radial-gradient(520px circle at 12% 72%, rgba(8, 145, 178, 0.07), transparent 66%);
+}
+
+.dark .hero-radial {
+  background:
+    radial-gradient(680px circle at 78% 22%, rgba(34, 211, 238, 0.11), transparent 60%),
+    radial-gradient(540px circle at 10% 75%, rgba(6, 182, 212, 0.07), transparent 65%);
+}
+
+/* ---------- Glassmorphism Surfaces ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-interactive {
+  position: relative;
+}
+
+.glass-interactive:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+/* Subtle animated cyan border sheen on featured hero/game frames */
+@keyframes borderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.glow-frame {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(34, 211, 238, 0.35),
+    rgba(148, 163, 184, 0.12) 38%,
+    rgba(148, 163, 184, 0.08) 65%,
+    rgba(34, 211, 238, 0.3)
+  );
+  background-size: 220% 220%;
+  animation: borderSweep 9s ease infinite;
+}
+
+.glow-frame-inner {
+  border-radius: calc(1rem - 1px);
+  background: var(--bg-elevated);
+  height: 100%;
+}
+
+.dark .glow-frame-inner {
+  background: rgba(11, 16, 23, 0.94);
+}
+
+/* ---------- Navigation Underline ---------- */
+.nav-link {
+  position: relative;
+  color: var(--text-muted);
+  transition: color 160ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.nav-link.is-active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Loading Screen ---------- */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--bg-canvas);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), visibility 380ms ease;
+}
+
+#page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-track {
+  width: 160px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.loader-bar {
+  width: 45%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: translateX(-100%);
+  animation: loaderSlide 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loaderSlide {
+  0% {
+    transform: translateX(-100%);
+    width: 35%;
+  }
+  100% {
+    transform: translateX(0%);
+    width: 100%;
+  }
+}
+
+/* ---------- Typing Cursor ---------- */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background-color: var(--accent);
+  animation: cursorBlink 0.9s step-end infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ---------- Scroll Reveal Animations (Compositor-Only) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Skill Focus Indicator ---------- */
+.skill-meter-track {
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.skill-meter-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.is-visible .skill-meter-fill {
+  transform: scaleX(var(--meter, 0.85));
+}
+
+/* ---------- Live Responsive Preview Showcase (Hero Right Panel) ---------- */
+.preview-shell {
+  transition: max-width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preview-shell[data-device="desktop"] {
+  max-width: 100%;
+}
+
+.preview-shell[data-device="tablet"] {
+  max-width: 340px;
+}
+
+.preview-shell[data-device="mobile"] {
+  max-width: 215px;
+}
+
+/* ---------- Tic-Tac-Toe Board ---------- */
+.ttt-cell {
+  min-height: 84px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.25rem;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ttt-cell:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.is-x {
+  color: var(--accent);
+}
+
+.ttt-cell.is-o {
+  color: var(--text-primary);
+}
+
+.ttt-cell.is-win {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ---------- Memory Card 3D Flip ---------- */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.memory-card {
+  perspective: 900px;
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-card.is-flipped .memory-card-inner,
+.memory-card.is-matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-elevated);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.memory-card-front:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.memory-card-back {
+  transform: rotateY(180deg);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.memory-card.is-matched .memory-card-back {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #10b981;
+}
+
+/* ---------- Car Racing Canvas Container ---------- */
+#racing-canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: #080c12;
+  touch-action: none;
+}
+
+/* ---------- Modal & Assistant Drawer Transitions ---------- */
+.overlay-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease;
+}
+
+.overlay-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.assistant-drawer {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.assistant-drawer.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---------- Toast Notification ---------- */
+#toast {
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+#toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ---------- Back to Top Button ---------- */
+#back-to-top {
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms ease, opacity 200ms ease, border-color 160ms ease;
+}
+
+#back-to-top.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Custom Desktop Cursor Ring ---------- */
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  pointer-events: none;
+  z-index: 140;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1);
+  transition: width 160ms ease, height 160ms ease, opacity 180ms ease, border-color 160ms ease, background-color 160ms ease;
+  will-change: transform;
+}
+
+#cursor-ring.is-active {
+  opacity: 1;
+}
+
+#cursor-ring.is-hover {
+  width: 42px;
+  height: 42px;
+  border-color: var(--accent);
+  background-color: rgba(34, 211, 238, 0.08);
+}
+
+/* ---------- Custom Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* ---------- Reduced Motion Compliance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .glow-frame,
+  .typing-cursor,
+  .loader-bar {
+    animation: none;
+  }
+
+  .skill-meter-fill {
+    transform: scaleX(var(--meter, 0.85));
+    transition: none;
+  }
+
+  .memory-card-inner,
+  .glass-panel,
+  .assistant-drawer {
+    transition: none;
+  }
+
+  #cursor-ring {
+    display: none;
+  }
+
+  #cinematic-intro,
+  #cinematic-intro * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 180ms !important;
+  }
+}
+
+/* ==========================================================================
+   Cinematic 6-Second Black & Metallic Silver Intro Overlay
+   Lightweight GPU-friendly transforms & opacity (optimized for Intel HD 520)
+   ========================================================================== */
+html.intro-active,
+body.intro-active {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  color: #f4f6f9;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+}
+
+html.intro-active #page-loader {
+  display: none;
+}
+
+html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#cinematic-intro.is-playing {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: introStageExit 1.05s cubic-bezier(0.22, 1, 0.36, 1) 4.95s forwards;
+}
+
+#cinematic-intro.is-skipping {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.97);
+  transition: opacity 280ms ease, transform 280ms ease, visibility 280ms ease;
+}
+
+#cinematic-intro.is-finished {
+  display: none;
+}
+
+/* Subtle atmospheric glow emerging with the central light */
+.intro-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 48% at 50% 50%, rgba(226, 232, 240, 0.14), rgba(100, 110, 125, 0.05) 45%, transparent 72%),
+    radial-gradient(circle at 50% 100%, rgba(160, 172, 188, 0.06), transparent 52%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-playing .intro-atmosphere {
+  animation: introGlowIn 2.2s ease-out 0.3s forwards;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 84% 78% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.94) 100%);
+  pointer-events: none;
+}
+
+/* Beat 2: Small glowing white light igniting in the exact center */
+.intro-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 18px 6px rgba(255, 255, 255, 0.85),
+    0 0 60px 18px rgba(203, 213, 225, 0.35);
+  transform: translate3d(-50%, -50%, 0) scale(0.1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-playing .intro-spark {
+  animation: introSparkIgnite 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+/* Beat 3: Light stretching into a razor-thin cinematic horizontal line */
+.intro-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 1120px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 232, 240, 0.28) 18%,
+    #ffffff 50%,
+    rgba(226, 232, 240, 0.28) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px 2px rgba(241, 245, 249, 0.45);
+  transform: translate3d(-50%, -50%, 0) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-playing .intro-beam {
+  animation: introBeamExpand 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
+}
+
+/* Beat 7: Lightweight pure-CSS floating dust particles (zero canvas overhead) */
+.intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-dust {
+  position: absolute;
+  width: var(--s, 2px);
+  height: var(--s, 2px);
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.7);
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.is-playing .intro-dust {
+  animation: introDustFloat var(--d, 4s) ease-out var(--delay, 1.7s) forwards;
+}
+
+/* Centered typographic stage */
+.intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  perspective: 900px;
+  transform-origin: center center;
+}
+
+.is-playing .intro-stage {
+  animation: introZoomOut 1.15s cubic-bezier(0.22, 1, 0.36, 1) 4.85s forwards;
+}
+
+/* Beat 4: Letter-by-letter REHAN IRFAN reveal */
+.intro-name {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: clamp(0.7rem, 1.8vw, 1.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(0.88rem, 1.75vw, 1.22rem);
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: #dce2ec;
+  text-transform: uppercase;
+}
+
+.intro-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 16px, -28px) rotateX(32deg);
+  filter: blur(5px);
+}
+
+.intro-char-space {
+  width: 0.72em;
+}
+
+.is-playing .intro-char {
+  animation: introLetterIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) calc(1.08s + var(--i, 0) * 0.05s) forwards;
+}
+
+/* Beat 5 & 6: Massive metallic silver PORTFOLIO heading + chrome reflection sweep */
+.intro-title-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  line-height: 0.94;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.94);
+}
+
+.is-playing .intro-title-wrap {
+  animation: introTitleIn 1.02s cubic-bezier(0.16, 1, 0.3, 1) 1.75s forwards;
+}
+
+.intro-title,
+.intro-title-sheen,
+.intro-title-reflection {
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 11.8vw, 9.5rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-indent: 0.07em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.intro-title {
+  display: block;
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e5ebf2 16%,
+    #86909f 42%,
+    #f9fbfe 50%,
+    #5b6472 67%,
+    #d2d9e4 85%,
+    #4c5460 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.9)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.14));
+}
+
+.intro-title-sheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  pointer-events: none;
+  background-image: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.98) 48%,
+    rgba(255, 255, 255, 0.28) 54%,
+    transparent 68%
+  );
+  background-size: 240% 100%;
+  background-position: 145% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+}
+
+.is-playing .intro-title-sheen {
+  animation: introLightSweep 1.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) 2.25s forwards;
+}
+
+/* Subtle mirrored metallic floor reflection below PORTFOLIO */
+.intro-title-reflection {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 2px);
+  display: block;
+  color: transparent;
+  pointer-events: none;
+  background-image: linear-gradient(180deg, rgba(226, 232, 240, 0.26) 0%, transparent 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: scaleY(-0.52);
+  transform-origin: top center;
+  opacity: 0;
+}
+
+.is-playing .intro-title-reflection {
+  animation: introReflectionIn 1.1s ease-out 2.55s forwards;
+}
+
+/* Chrome accent rule under PORTFOLIO */
+.intro-rule {
+  position: relative;
+  z-index: 3;
+  width: min(74vw, 560px);
+  height: 1px;
+  margin-top: clamp(1.3rem, 3vw, 2rem);
+  background: linear-gradient(90deg, transparent 0%, rgba(226, 232, 240, 0.62) 50%, transparent 100%);
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.is-playing .intro-rule {
+  animation: introRuleExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) 3.18s forwards;
+}
+
+/* Beat 8: FULL STACK WEB DEV subtitle */
+.intro-subtitle {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(0.85rem, 2vw, 1.2rem);
+  font-family: var(--font-body);
+  font-size: clamp(0.72rem, 1.35vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: rgba(220, 226, 236, 0.92);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(1.03);
+}
+
+.is-playing .intro-subtitle {
+  animation: introSubtitleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 3.45s forwards;
+}
+
+/* Minimal Skip Intro button */
+#skip-intro-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 210;
+  padding: 0.55rem 1.15rem;
+  border-radius: 6px;
+  border: 1px solid rgba(203, 213, 225, 0.28);
+  background: rgba(12, 13, 16, 0.72);
+  color: #e2e8f0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+#skip-intro-btn:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(28, 31, 38, 0.9);
+  color: #ffffff;
+}
+
+#skip-intro-btn:focus-visible {
+  outline: 2px solid #e2e8f0;
+  outline-offset: 2px;
+}
+
+/* Progress hairline at bottom of intro */
+.intro-progress-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 205;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.intro-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.4), #f1f5f9);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.is-playing .intro-progress-fill {
+  animation: introProgressRun 6s linear forwards;
+}
+
+/* ---------- Cinematic Intro Keyframes ---------- */
+@keyframes introGlowIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  60% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.85; transform: scale(1.02); }
+}
+
+@keyframes introSparkIgnite {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.1);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  72% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scale(1.45, 0.28);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(4.2, 0.08);
+  }
+}
+
+@keyframes introBeamExpand {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scaleX(0);
+  }
+  28% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scaleX(1);
+  }
+  65% {
+    opacity: 0.72;
+    transform: translate3d(-50%, -50%, 0) scaleX(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scaleX(1.08);
+  }
+}
+
+@keyframes introLetterIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, -28px) rotateX(32deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes introTitleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introLightSweep {
+  0% {
+    opacity: 0;
+    background-position: 145% 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -65% 0;
+  }
+}
+
+@keyframes introReflectionIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes introRuleExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introSubtitleIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introDustFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  35% {
+    opacity: var(--o, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 10px), var(--dy, -36px), 0);
+  }
+}
+
+@keyframes introZoomOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes introStageExit {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes introProgressRun {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@media (max-width: 640px) {
+  .intro-name {
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+
+  .intro-subtitle {
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+
+  #skip-intro-btn {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.5rem 0.95rem;
+  }
+}
+
+/* ---------- Skill Meter Classes (No inline style in HTML) ---------- */
+.meter-92 { --meter: 0.92; }
+.meter-85 { --meter: 0.85; }
+.meter-90 { --meter: 0.9; }
+.meter-88 { --meter: 0.88; }
+.meter-78 { --meter: 0.78; }
+.meter-84 { --meter: 0.84; }
+
+/* ---------- Intro Letter Stagger Indices (No inline style in HTML) ---------- */
+.intro-char:nth-child(1) { --i: 0; }
+.intro-char:nth-child(2) { --i: 1; }
+.intro-char:nth-child(3) { --i: 2; }
+.intro-char:nth-child(4) { --i: 3; }
+.intro-char:nth-child(5) { --i: 4; }
+.intro-char:nth-child(7) { --i: 6; }
+.intro-char:nth-child(8) { --i: 7; }
+.intro-char:nth-child(9) { --i: 8; }
+.intro-char:nth-child(10) { --i: 9; }
+.intro-char:nth-child(11) { --i: 10; }
+
+/* ---------- Intro Dust Particle Coordinates (No inline style in HTML) ---------- */
+.intro-dust:nth-child(1)  { --x: 12%; --y: 66%; --s: 2px;   --o: 0.44; --d: 3.7s; --delay: 1.5s;  --dx: 12px;  --dy: -42px; }
+.intro-dust:nth-child(2)  { --x: 21%; --y: 38%; --s: 1.5px; --o: 0.36; --d: 4.0s; --delay: 1.7s;  --dx: -8px;  --dy: -34px; }
+.intro-dust:nth-child(3)  { --x: 29%; --y: 74%; --s: 2px;   --o: 0.48; --d: 3.5s; --delay: 1.8s;  --dx: 14px;  --dy: -38px; }
+.intro-dust:nth-child(4)  { --x: 37%; --y: 26%; --s: 2px;   --o: 0.34; --d: 4.1s; --delay: 1.6s;  --dx: 6px;   --dy: -28px; }
+.intro-dust:nth-child(5)  { --x: 44%; --y: 79%; --s: 1.5px; --o: 0.40; --d: 3.8s; --delay: 1.9s;  --dx: -10px; --dy: -46px; }
+.intro-dust:nth-child(6)  { --x: 53%; --y: 22%; --s: 2.5px; --o: 0.42; --d: 3.6s; --delay: 1.75s; --dx: 8px;   --dy: -32px; }
+.intro-dust:nth-child(7)  { --x: 60%; --y: 70%; --s: 1.5px; --o: 0.38; --d: 3.9s; --delay: 1.85s; --dx: -12px; --dy: -40px; }
+.intro-dust:nth-child(8)  { --x: 68%; --y: 34%; --s: 2px;   --o: 0.45; --d: 3.5s; --delay: 1.65s; --dx: 10px;  --dy: -35px; }
+.intro-dust:nth-child(9)  { --x: 76%; --y: 61%; --s: 2px;   --o: 0.36; --d: 4.0s; --delay: 1.95s; --dx: -8px;  --dy: -30px; }
+.intro-dust:nth-child(10) { --x: 84%; --y: 44%; --s: 1.5px; --o: 0.42; --d: 3.6s; --delay: 1.8s;  --dx: 12px;  --dy: -44px; }
+.intro-dust:nth-child(11) { --x: 18%; --y: 53%; --s: 2px;   --o: 0.30; --d: 4.2s; --delay: 2.0s;  --dx: 10px;  --dy: -26px; }
+.intro-dust:nth-child(12) { --x: 79%; --y: 27%; --s: 1.5px; --o: 0.32; --d: 3.9s; --delay: 1.7s;  --dx: -9px;  --dy: -30px; }
+.intro-dust:nth-child(13) { --x: 48%; --y: 18%; --s: 2px;   --o: 0.38; --d: 3.5s; --delay: 1.9s;  --dx: 5px;   --dy: -28px; }
+.intro-dust:nth-child(14) { --x: 64%; --y: 81%; --s: 2px;   --o: 0.34; --d: 3.8s; --delay: 1.85s; --dx: -11px; --dy: -40px; }
+.intro-dust:nth-child(15) { --x: 33%; --y: 49%; --s: 1.5px; --o: 0.30; --d: 3.4s; --delay: 2.1s;  --dx: 9px;   --dy: -26px; }
+.intro-dust:nth-child(16) { --x: 72%; --y: 52%; --s: 2px;   --o: 0.34; --d: 3.6s; --delay: 2.05s; --dx: -7px;  --dy: -32px; }
+
