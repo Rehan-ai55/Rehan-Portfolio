@@ -17,6 +17,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#07090d" />
 
+    <!-- Activate the cinematic intro before the first page paint -->
+    <script>
+      document.documentElement.classList.add("intro-active");
+    </script>
+
     <!-- Typography: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (HUD / Numerals) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,8 +33,8 @@
     <!-- Tailwind CSS (Browser Play CDN) + External Stylesheet & Script -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
-  </head>
+    <script src="script.js" defer></script>
+</head>
   <body class="min-h-screen antialiased selection:bg-cyan-400/30 selection:text-slate-950 dark:selection:text-cyan-100">
     <!-- Accessible Skip Navigation Link -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -67,20 +72,9 @@
       </div>
 
       <div class="intro-stage">
-        <!-- Beat 4: Letter-by-letter REHAN IRFAN -->
-        <p class="intro-name" aria-label="Rehan Irfan">
-          <span class="intro-char">R</span>
-          <span class="intro-char">E</span>
-          <span class="intro-char">H</span>
-          <span class="intro-char">A</span>
-          <span class="intro-char">N</span>
-          <span class="intro-char intro-char-space" aria-hidden="true"></span>
-          <span class="intro-char">I</span>
-          <span class="intro-char">R</span>
-          <span class="intro-char">F</span>
-          <span class="intro-char">A</span>
-          <span class="intro-char">N</span>
-        </p>
+
+        <!-- Name displayed above the main PORTFOLIO heading -->
+        <p class="intro-name">Rehan Irfan</p>
 
         <!-- Beat 5 & 6: Massive metallic silver PORTFOLIO + chrome reflection sweep -->
         <div class="intro-title-wrap">
@@ -101,16 +95,6 @@
 
       <div class="intro-progress-track" aria-hidden="true">
         <div class="intro-progress-fill"></div>
-      </div>
-    </div>
-
-    <!-- Brief Animated Loading Screen -->
-    <div id="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
-      <p class="font-display text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-        Rehan Irfan
-      </p>
-      <div class="loader-track" aria-hidden="true">
-        <div class="loader-bar"></div>
       </div>
     </div>
 
@@ -1292,5 +1276,5 @@
       class="glass-panel-strong fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-lg px-4 py-2.5 text-xs font-medium text-[var(--text-primary)]"
     ></div>
 
-  </body>
+</body>
 </html>

@@ -220,54 +220,6 @@ h1, h2, h3, h4, .font-display {
   transform: scaleX(1);
 }
 
-/* ---------- Loading Screen ---------- */
-#page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  background-color: var(--bg-canvas);
-  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), visibility 380ms ease;
-}
-
-#page-loader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-track {
-  width: 160px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--glass-border);
-  overflow: hidden;
-}
-
-.loader-bar {
-  width: 45%;
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transform: translateX(-100%);
-  animation: loaderSlide 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes loaderSlide {
-  0% {
-    transform: translateX(-100%);
-    width: 35%;
-  }
-  100% {
-    transform: translateX(0%);
-    width: 100%;
-  }
-}
-
 /* ---------- Typing Cursor ---------- */
 .typing-cursor {
   display: inline-block;
@@ -572,8 +524,7 @@ h1, h2, h3, h4, .font-display {
   }
 
   .glow-frame,
-  .typing-cursor,
-  .loader-bar {
+  .typing-cursor {
     animation: none;
   }
 
@@ -625,10 +576,6 @@ body.intro-active {
   visibility: hidden;
   pointer-events: none;
   contain: layout paint style;
-}
-
-html.intro-active #page-loader {
-  display: none;
 }
 
 html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
@@ -768,36 +715,29 @@ html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
   animation: introZoomOut 1.15s cubic-bezier(0.22, 1, 0.36, 1) 4.85s forwards;
 }
 
-/* Beat 4: Letter-by-letter REHAN IRFAN reveal */
+/* Rehan Irfan name displayed above the PORTFOLIO heading */
 .intro-name {
   position: relative;
   z-index: 3;
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: clamp(0.7rem, 1.8vw, 1.25rem);
+  margin: 0 0 clamp(0.7rem, 1.8vw, 1.15rem);
+  color: #e8edf4;
   font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1.75vw, 1.22rem);
-  font-weight: 500;
-  letter-spacing: 0.4em;
-  text-indent: 0.4em;
-  color: #dce2ec;
+  font-size: clamp(1.05rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-}
-
-.intro-char {
-  display: inline-block;
+  text-shadow: 0 0 22px rgba(226, 232, 240, 0.28);
   opacity: 0;
-  transform: translate3d(0, 16px, -28px) rotateX(32deg);
-  filter: blur(5px);
+  transform: translate3d(0, 12px, 0);
 }
 
-.intro-char-space {
-  width: 0.72em;
+.is-playing .intro-name {
+  animation: introNameIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
 }
 
-.is-playing .intro-char {
-  animation: introLetterIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) calc(1.08s + var(--i, 0) * 0.05s) forwards;
+@keyframes introNameIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
 }
 
 /* Beat 5 & 6: Massive metallic silver PORTFOLIO heading + chrome reflection sweep */
@@ -1028,19 +968,6 @@ html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
   }
 }
 
-@keyframes introLetterIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 16px, -28px) rotateX(32deg);
-    filter: blur(5px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotateX(0deg);
-    filter: blur(0);
-  }
-}
-
 @keyframes introTitleIn {
   0% {
     opacity: 0;
@@ -1142,12 +1069,7 @@ html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
 }
 
 @media (max-width: 640px) {
-  .intro-name {
-    letter-spacing: 0.28em;
-    text-indent: 0.28em;
-  }
-
-  .intro-subtitle {
+.intro-subtitle {
     letter-spacing: 0.24em;
     text-indent: 0.24em;
   }
@@ -1166,18 +1088,6 @@ html.intro-active #cinematic-intro:not(.is-skipping):not(.is-finished) {
 .meter-88 { --meter: 0.88; }
 .meter-78 { --meter: 0.78; }
 .meter-84 { --meter: 0.84; }
-
-/* ---------- Intro Letter Stagger Indices (No inline style in HTML) ---------- */
-.intro-char:nth-child(1) { --i: 0; }
-.intro-char:nth-child(2) { --i: 1; }
-.intro-char:nth-child(3) { --i: 2; }
-.intro-char:nth-child(4) { --i: 3; }
-.intro-char:nth-child(5) { --i: 4; }
-.intro-char:nth-child(7) { --i: 6; }
-.intro-char:nth-child(8) { --i: 7; }
-.intro-char:nth-child(9) { --i: 8; }
-.intro-char:nth-child(10) { --i: 9; }
-.intro-char:nth-child(11) { --i: 10; }
 
 /* ---------- Intro Dust Particle Coordinates (No inline style in HTML) ---------- */
 .intro-dust:nth-child(1)  { --x: 12%; --y: 66%; --s: 2px;   --o: 0.44; --d: 3.7s; --delay: 1.5s;  --dx: 12px;  --dy: -42px; }

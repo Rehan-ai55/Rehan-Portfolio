@@ -167,7 +167,6 @@ function initCinematicIntro() {
   const intro = document.getElementById("cinematic-intro");
   const skipBtn = document.getElementById("skip-intro-btn");
   const replayBtns = document.querySelectorAll("[data-replay-intro]");
-  const loader = document.getElementById("page-loader");
   if (!intro) return false;
 
   const INTRO_DURATION = 6000;
@@ -220,9 +219,6 @@ function initCinematicIntro() {
       return false;
     }
 
-    // Hide quick page loader so only the cinematic intro appears
-    if (loader) loader.classList.add("is-hidden");
-
     if (isReplay) {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
@@ -269,18 +265,6 @@ function initCinematicIntro() {
   return playIntro(false);
 }
 
-// ---------- 3b. Brief Loading Screen (fallback when intro is already seen) ----------
-function initLoader(skipLoader = false) {
-  const loader = document.getElementById("page-loader");
-  if (!loader) return;
-  if (skipLoader || prefersReducedMotion) {
-    loader.classList.add("is-hidden");
-    return;
-  }
-  window.setTimeout(() => {
-    loader.classList.add("is-hidden");
-  }, 420);
-}
 
 // ---------- 4. Dual Theme Toggle (Dark Obsidian <-> Light Mode) ----------
 function initTheme() {
@@ -1924,8 +1908,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const introPlaying = initCinematicIntro();
-  initLoader(introPlaying);
+  initCinematicIntro();
   initTheme();
   initMobileMenu();
   initTypingEffect();
